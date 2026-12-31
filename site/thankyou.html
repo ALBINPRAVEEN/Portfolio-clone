@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+   <head>
+      <meta charset="utf-8">
+      <title>THANK YOU</title>
+      <link rel="icon" href="images/favicon.png">
+      <link rel="stylesheet" href="css/thankyou.css">
+
+<!-- Responsive -->
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+<!--[if lt IE 9]><script src="https://cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv.js"></script><![endif]-->
+<!--[if lt IE 9]><script src="js/respond.js"></script><![endif]-->
+   </head>
+   <body>
+      <div id="error-page">
+         <div class="content">
+            <h2 class="header" data-text="THANK YOU">
+               THANK YOU
+            </h2>
+            <h4 data-text="Opps! Page not found">
+               Your message has been sent successfully
+            </h4>
+            <p>
+                I'll be in touch with you as soon as possible.
+            </p>
+            <div class="btns">
+               <a href="https://albinpraveen.com/#Contact">return home</a>
+               <a href="https://instagram.com/i_am_albin_praveen">report problem</a>
+            </div>
+         </div>
+      </div>
+      <script>
+         const disabledKeys = ["c", "C", "x", "u", "I"]; // keys that will be disabled
+       
+         const showAlert = e => {
+           e.preventDefault(); // preventing its default behaviour
+           return alert("Right click is disabled - ALBIN PRAVEEN");
+         }
+       
+         document.addEventListener("contextmenu", e => {
+           showAlert(e); // calling showAlert() function on mouse right click
+         });
+       
+         document.addEventListener("keydown", e => {
+           // calling showAlert() function, if the pressed key matched to disabled keys
+           if(e.ctrlKey && disabledKeys.includes(e.keyCode) || e.key === "F12") {
+             showAlert(e);
+           }
+         });
+       </script>
+   </body>
+</html>
