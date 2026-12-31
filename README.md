@@ -1,8 +1,16 @@
 # Portfolio Clone
 
-Clone of https://albinpraveen.com with UI tweaks, on `main` only.
-Preview: https://albin-portfolio-clone.pages.dev (Cloudflare Pages, Git-connected to this repo, production branch `main`, build `bash build.sh`, output `site/`).
+Exact copy of the original website repo `ALBINPRAVEEN/albinpraveen.github.io`
+(main), reverted 2026-12-31. No tweaks, no colour changer, no extra buttons.
 
-Changes vs original: hero photo merged into purple powder splash, desktop scroll + phone swipe-down hints, matching colour changer applied site-wide (purple default), first-page features (availability badge, typing roles, stats chips, Hire me/View projects, copy-email, resume preview), counters fixed (20 projects / 22 certifications / 5 live apps), typos fixed, new project cards (Listening Desk, Weather, ViewDesk, Malayalam Radio, Christ Radio), meta/OG/JSON-LD, lazy-loading, accessibility/mobile polish, security headers, CARFAX role text. Original black/light + purple design preserved. No CNAME — clone does not claim albinpraveen.com.
+Only change: Albin's photo in the existing hero `main-image` slot, after the
+untouched purple powder `background-shape` (`images/icons/shape.png`).
 
-Note: binary assets (images/fonts/resume.pdf) are restored at build time by `build.sh` from the original public repo ALBINPRAVEEN/albinpraveen.github.io, and the new hero image is stored as base64 text in `assets/` and decoded by the build. This is because the push route used is text-only.
+Notes:
+- `site/` holds the original text files; binary assets are restored at
+  Cloudflare build time by `build.sh` from the original public repo (the
+  GitHub connector snapshot push is text-only). The hero photo is stored as
+  base64 text in `assets/` and decoded by the build.
+- `CNAME` is omitted so the clone does not claim albinpraveen.com.
+- Preview: https://albin-portfolio-clone.pages.dev (Cloudflare Pages,
+  auto-deploy from `main`, build `bash build.sh`, output `site/`).

@@ -1021,15 +1021,3 @@
 	}
 
 }
-
-/* Tweaks: accessibility + mobile polish (original design unchanged) */
-a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #7c3aed;outline-offset:2px}
-img{max-width:100%}
-@media (max-width:767px){
-  .social-icon-one li a,.navigation li a{min-height:44px;display:inline-flex;align-items:center}
-  .theme-btn .btn-title{padding-top:14px;padding-bottom:14px}
-  .news-block .lower-content h3{line-height:1.35}
-}
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
-}
