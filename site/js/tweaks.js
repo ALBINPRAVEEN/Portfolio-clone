@@ -24,7 +24,7 @@ function setAccent(hex){
   try{localStorage.setItem("accent",hex);}catch(e){}
   document.querySelectorAll(".accent-picker button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.accent===hex?"true":"false");});
 }
-document.querySelectorAll(".accent-picker button").forEach(function(b){b.addEventListener("click",function(){setAccent(b.dataset.accent);});});
+document.querySelectorAll(".accent-picker button").forEach(function(b){b.addEventListener("click",function(){document.body.classList.add("accent-anim");setAccent(b.dataset.accent);setTimeout(function(){document.body.classList.remove("accent-anim");},550);});});
 try{var saved=localStorage.getItem("accent");if(saved&&accents[saved])setAccent(saved);}catch(e){}
 /* keyboard section navigation */
 document.addEventListener("keydown",function(e){

@@ -1,14 +1,14 @@
-/* Portfolio clone tweaks v4: original layout, desktop splash, phone original (no hero image), site-wide matching accent */
+/* Portfolio clone tweaks v5: original layout, desktop splash, phone original (no hero image), site-wide matching accent */
 :root{
   --accent:#7c06e4; --accent2:#a855f7; --accent-soft:#bdb7ce; --accent-muted:#63597e;
   --accent-pale:#f0eff6; --accent-dark:#221c33; --accent-text:#443866; --splash-hue:0deg;
 }
-html{scroll-behavior:smooth}
-*{transition:background-color .45s ease,border-color .45s ease,color .45s ease}
+/* no global transition / smooth-scroll: pagepiling animates sections itself (original behaviour) */
+body.accent-anim *,body.accent-anim *::before,body.accent-anim *::after{transition:background-color .45s ease,border-color .45s ease,color .45s ease!important}
 ::selection{background:var(--accent);color:#fff}
 ::-webkit-scrollbar-thumb{background-color:var(--accent)!important}
 ::-moz-scrollbar-thumb{background-color:var(--accent)!important}
-.banner-section .background-shape{filter:hue-rotate(var(--splash-hue));transition:filter .6s ease}
+.banner-section .background-shape{filter:hue-rotate(var(--splash-hue));transition:filter .6s ease;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 16%);mask-image:linear-gradient(to right,transparent 0,#000 16%)}
 .scroll-hint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:10;display:flex;flex-direction:column;align-items:center;gap:5px;color:var(--accent-soft);font-size:12px;letter-spacing:.08em;background:none;border:none;cursor:pointer}
 .scroll-hint .mouse{width:24px;height:38px;border:2px solid var(--accent-muted);border-radius:13px;position:relative}
 .scroll-hint .mouse::after{content:"";position:absolute;left:50%;top:6px;width:5px;height:8px;margin-left:-2.5px;border-radius:3px;background:var(--accent2);animation:wheel 1.8s ease-in-out infinite}
@@ -16,7 +16,7 @@ html{scroll-behavior:smooth}
 .scroll-hint .chevrons{color:var(--accent2);font-size:15px;line-height:.7;animation:bob 1.8s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(4px)}}
 .swipe-hint{display:none}
-.accent-picker{position:fixed;left:18px;bottom:18px;z-index:999;display:flex;gap:7px;padding:8px 10px;border-radius:999px;background:rgba(18,17,22,.82);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(6px)}
+.accent-picker{position:fixed;left:18px;bottom:86px;z-index:90;display:flex;gap:7px;padding:8px 10px;border-radius:999px;background:rgba(18,17,22,.82);border:1px solid rgba(255,255,255,.16);}
 .accent-picker button{width:20px;height:20px;border-radius:50%;border:2px solid transparent;cursor:pointer;padding:0}
 .accent-picker button[aria-pressed="true"]{border-color:#fff;transform:scale(1.15)}
 .project-filter{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px}
@@ -94,17 +94,19 @@ p,.text,.about-me .text-box p,.service-block .text,
 .card-header h3{color:var(--accent-text)!important}
 #pp-nav li a span{background:var(--accent-muted)!important}
 #pp-nav li a.active span,#pp-nav li .active span{background:var(--accent2)!important;transform:scale(1.35)}
+@media only screen and (min-width:1024px){.scroll-hint{left:41.5%}}
+@media only screen and (max-width:1023px){
+  .scroll-hint{display:none!important}
+  .swipe-hint{display:flex;position:absolute;left:50%;bottom:54px;transform:translateX(-50%);z-index:10;flex-direction:column;align-items:center;gap:2px;color:#fff;font-size:11px;font-weight:800;letter-spacing:.18em;background:color-mix(in srgb,var(--accent) 30%,transparent);border:1px solid var(--accent2);padding:8px 16px 6px;border-radius:999px;cursor:pointer}
+  .swipe-hint .chev{color:var(--accent2);font-size:16px;line-height:.65;animation:bob 1.6s ease-in-out infinite}
+}
 /* phone: original layout, NO hero image */
 @media only screen and (max-width:767px){
   .banner-section .image-column{display:none!important}
   .banner-section .content-box{max-width:100%!important}
   .scroll-hint{display:none!important}
-  .swipe-hint{display:flex;position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:10;flex-direction:column;align-items:center;gap:2px;color:#fff;font-size:11px;font-weight:800;letter-spacing:.18em;background:color-mix(in srgb,var(--accent) 30%,transparent);border:1px solid var(--accent2);padding:8px 16px 6px;border-radius:999px;cursor:pointer}
+  .swipe-hint{display:flex;position:absolute;left:50%;bottom:54px;transform:translateX(-50%);z-index:10;flex-direction:column;align-items:center;gap:2px;color:#fff;font-size:11px;font-weight:800;letter-spacing:.18em;background:color-mix(in srgb,var(--accent) 30%,transparent);border:1px solid var(--accent2);padding:8px 16px 6px;border-radius:999px;cursor:pointer}
   .swipe-hint .chev{color:var(--accent2);font-size:16px;line-height:.65;animation:bob 1.6s ease-in-out infinite}
-  .accent-picker{left:10px;bottom:10px;padding:6px 8px;gap:6px}
-  .accent-picker button{width:18px;height:18px}
-}
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
-  html{scroll-behavior:auto}
+  .accent-picker{left:10px;bottom:10px;padding:6px 8px;gap:5px}
+  .accent-picker button{width:15px;height:15px}
 }
